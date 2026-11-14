@@ -8,13 +8,11 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
 |--------------------------------------------------------------------------
-| Tenant Routes
+| Rutas de los colegios - KINTIEDUCA
 |--------------------------------------------------------------------------
 |
-| Here you can register the tenant routes for your application.
-| These routes are loaded by the TenantRouteServiceProvider.
-|
-| Feel free to customize them however you want. Good luck!
+| Estas rutas pertenecen a las instituciones educativas.
+| Se mantiene el aislamiento mediante Stancl Tenancy.
 |
 */
 
@@ -23,7 +21,9 @@ Route::middleware([
     InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
 ])->group(function () {
-    Route::get('/', function () {
-        return 'This is your multi-tenant application. The id of the current tenant is ' . tenant('id');
-    });
+
+    Route::get('/tenant-demo', function () {
+        return 'KINTIEDUCA - Colegio: '.tenant('id');
+    })->name('tenant.demo');
+
 });
